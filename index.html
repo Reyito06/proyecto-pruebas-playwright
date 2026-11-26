@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sistema de Gestión de Estudiantes</title>
+    <link rel="stylesheet" href="estilos.css">
+</head>
+<body>
+
+    <header>
+        <h1>Sistema de Gestión de Estudiantes</h1>
+        <p>Aplicación web con pruebas automatizadas</p>
+    </header>
+
+    <nav>
+        <a href="#inicio">Inicio</a>
+        <a href="#registro">Registrar estudiante</a>
+        <a href="#consulta">Consultar estudiantes</a>
+    </nav>
+
+    <main>
+
+        <section id="inicio">
+            <h2>Bienvenido</h2>
+            <p>
+                Este sistema permite registrar y consultar estudiantes
+                mediante una aplicación web conectada a una API.
+            </p>
+        </section>
+
+        <section id="registro">
+            <h2>Registrar estudiante</h2>
+
+            <form id="formularioEstudiante">
+
+                <label for="nombre">Nombre completo:</label>
+                <input
+                    type="text"
+                    id="nombre"
+                    name="nombre"
+                    required
+                    placeholder="Escriba el nombre"
+                >
+
+                <label for="matricula">Matrícula:</label>
+                <input
+                    type="text"
+                    id="matricula"
+                    name="matricula"
+                    required
+                    placeholder="Escriba la matrícula"
+                >
+
+                <label for="carrera">Carrera:</label>
+                <select id="carrera" name="carrera" required>
+                    <option value="">Seleccione una carrera</option>
+                    <option value="Informatica">Informática</option>
+                    <option value="Contabilidad">Contabilidad</option>
+                    <option value="Administracion">Administración</option>
+                </select>
+
+                <button type="submit">Guardar estudiante</button>
+
+            </form>
+
+            <p id="mensaje" role="status"></p>
+        </section>
+
+        <section id="consulta">
+            <h2>Estudiantes registrados</h2>
+
+            <button id="btnConsultar" type="button">
+                Consultar estudiantes
+            </button>
+
+            <ul id="listaEstudiantes"></ul>
+        </section>
+
+    </main>
+
+    <footer>
+        <p>Proyecto académico - Pruebas automatizadas con Playwright</p>
+    </footer>
+
+    <script src="app.js"></script>
+
+</body>
+</html>
+
+
+
+6. Código 4: estilos.css

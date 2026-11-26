@@ -1,0 +1,72 @@
+# SISTEMA DE GESTIÓN DE ESTUDIANTES
+
+## Descripción del proyecto
+
+Aplicación web desarrollada para realizar pruebas automatizadas de interfaz de usuario y API utilizando Playwright.
+
+## Objetivo
+
+Validar el funcionamiento de una aplicación web mediante pruebas automatizadas.
+
+## Tecnologías utilizadas
+
+- HTML5
+- CSS3
+- JavaScript
+- Node.js
+- Playwright
+- API REST
+- JSON
+- GitHub
+
+## Funcionalidades
+
+1. Página principal.
+2. Menú de navegación.
+3. Registro de estudiantes.
+4. Consulta de estudiantes.
+5. Conexión con una API propia.
+6. Validación de datos JSON.
+
+## Pruebas de interfaz
+
+1. Verificar que abra la página principal.
+2. Verificar la navegación entre secciones.
+3. Verificar el registro de estudiantes.
+
+## Pruebas de API
+
+1. Validar respuesta HTTP 200.
+2. Validar respuesta HTTP 400.
+3. Validar respuesta HTTP 404.
+4. Validar los datos recibidos en formato JSON.
+
+## Instalación
+
+Ejecutar:
+
+npm install
+
+npx playwright install chromium
+
+## Ejecución de pruebas
+
+Ejecutar:
+
+npm test
+
+## Reporte de resultados
+
+Ejecutar:
+
+npm run report
+
+## Evidencias
+
+El proyecto incluye capturas de pantalla y un reporte HTML de Playwright.
+
+## Autor
+
+Universidad Autónoma de Santo Domingo (UASD).
+
+Proyecto académico de pruebas automatizadas.

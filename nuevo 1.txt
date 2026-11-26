@@ -1,0 +1,14 @@
+{
+  "name": "proyecto-pruebas-playwright",
+  "version": "1.0.0",
+  "description": "Aplicacion web con pruebas automatizadas de interfaz y API",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "test": "playwright test",
+    "report": "playwright show-report"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.56.1"
+  }
+}

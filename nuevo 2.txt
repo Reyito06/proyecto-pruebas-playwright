@@ -1,0 +1,77 @@
+const { test, expect } = require("@playwright/test");
+const fs = require("fs");
+const path = require("path");
+
+// PRUEBA 1: verificar que abra la página principal
+test("Debe abrir correctamente la página principal", async ({ page }) => {
+
+    await page.goto("/");
+
+    await expect(
+        page.getByRole("heading", {
+            name: "Sistema de Gestión de Estudiantes"
+        }).first()
+    ).toBeVisible();
+
+    // Guardar evidencia de la página principal
+    const carpeta = path.join(__dirname, "..", "evidencias");
+
+    fs.mkdirSync(carpeta, { recursive: true });
+
+    await page.screenshot({
+        path: path.join(carpeta, "pagina-principal.png"),
+        fullPage: true
+    });
+});
+
+// PRUEBA 2: verificar la navegación del menú
+test("Debe navegar correctamente entre las secciones", async ({ page }) => {
+
+    await page.goto("/");
+
+    await page.getByRole("link", {
+        name: "Registrar estudiante"
+    }).click();
+
+    await expect(page).toHaveURL(/#registro/);
+
+    await expect(
+        page.getByRole("heading", {
+            name: "Registrar estudiante"
+        })
+    ).toBeVisible();
+
+    await page.getByRole("link", {
+        name: "Consultar estudiantes"
+    }).click();
+
+    await expect(page).toHaveURL(/#consulta/);
+
+    await expect(
+        page.getByRole("heading", {
+            name: "Estudiantes registrados"
+        })
+    ).toBeVisible();
+});
+
+// PRUEBA 3: verificar el formulario de registro
+test("Debe registrar un estudiante correctamente", async ({ page }) => {
+
+    await page.goto("/");
+
+    await page.locator("#nombre").fill("Maria Gonzalez");
+
+    await page.locator("#matricula").fill("20001");
+
+    await page.locator("#carrera").selectOption("Informatica");
+
+    await page.getByRole("button", {
+        name: "Guardar estudiante"
+    }).click();
+
+    await expect(page.locator("#mensaje"))
+        .toHaveText("Estudiante registrado correctamente");
+
+    await expect(page.locator("#listaEstudiantes"))
+        .toContainText("Maria Gonzalez");
+});
